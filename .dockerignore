@@ -1,5 +1,4 @@
 # Fichiers exclus de l'envoi à Docker lors de la construction de l'image
 .git
 node_modules
-tests
 *.md
