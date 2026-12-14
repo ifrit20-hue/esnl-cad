@@ -74,3 +74,10 @@ test('latest déclenche une remarque', () => {
   const resultat = analyserNomImage('nginx:latest');
   assert.equal(resultat.remarques.some((remarque) => remarque.includes('latest')), true);
 });
+
+test('deux barres obliques qui se suivent sont refusées', () => {
+  const resultat = analyserNomImage('mon-equipe//api');
+  assert.equal(resultat.valide, false);
+  assert.equal(resultat.erreurs.length, 1);
+  assert.match(resultat.erreurs[0], /partie vide/);
+});
