@@ -33,7 +33,7 @@
   // Nom autorisé par Docker pour un conteneur, un réseau ou un volume nommé
   const MOTIF_NOM = /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/;
   // Nom autorisé pour une variable d'environnement
-  const MOTIF_VARIABLE = /^[A-Za-z0-9_]+$/;
+  const MOTIF_VARIABLE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
   // Une ligne est "vide" quand toutes ses valeurs sont vides : on l'ignore
   function ligneVide(ligne) {
