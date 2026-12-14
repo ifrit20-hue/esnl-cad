@@ -20,4 +20,4 @@ USER 101
 EXPOSE 8080
 # Docker vérifie toutes les 30 secondes que la page d'accueil répond
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q --spider http://127.0.0.1:8080/ || exit 1
+  CMD wget -q --spider http://127.0.0.1:8081/ || exit 1
