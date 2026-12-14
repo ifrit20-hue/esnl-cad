@@ -104,3 +104,18 @@ jobs:
       - name: Publier l'image
         if: github.event_name == 'push'
         run: docker push "${{ steps.meta.outputs.tags }}"
+
+  deploiement:
+    name: Déploiement
+    needs: image
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Déployer
+        env:
+          GHCR_USER: ${{ github.repository_owner }}
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+        run: bash deploy.sh "${{ needs.image.outputs.image }}" "${{ needs.image.outputs.etiquette }}"
