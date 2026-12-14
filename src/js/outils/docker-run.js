@@ -60,7 +60,7 @@
 
   // Ajoute des guillemets simples quand une valeur contient des caractères spéciaux (espaces, etc.)
   function proteger(valeur) {
-    if (/^[A-Za-z0-9_.\/:=@%+,-]+$/.test(valeur)) return valeur;
+    if (/^[A-Za-z0-9_./:=@%+,-]+$/.test(valeur)) return valeur;
     return '\'' + valeur.replace(/'/g, '\'\\\'\'') + '\'';
   }
 

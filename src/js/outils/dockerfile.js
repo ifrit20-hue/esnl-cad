@@ -168,7 +168,7 @@
         // Forme JSON : ADD ["source", "destination"]
         try {
           elements = JSON.parse(instruction.arguments);
-        } catch (erreur) {
+        } catch {
           elements = [];
         }
       } else {
