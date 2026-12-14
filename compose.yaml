@@ -1,14 +1,16 @@
 # Lancement local de l'application :
+#   cp .env.example .env           crée le fichier de configuration (une seule fois)
 #   docker compose up -d --build   construit l'image et démarre le conteneur
 #   docker compose ps              affiche l'état (healthy quand la page répond)
 #   docker compose down            arrête et supprime le conteneur
-# L'application est ensuite accessible sur http://localhost:8080
+# Les valeurs entre ${...} sont lues dans le fichier .env ;
+# la valeur après :- s'applique si la variable n'est pas définie.
 
 services:
   esnl-cad:
     build: .
-    image: esnl-cad:local
+    image: ${ESNL_CAD_IMAGE:-esnl-cad}:${ESNL_CAD_TAG:-local}
     container_name: esnl-cad
     ports:
-      - "8080:8080"
+      - "${ESNL_CAD_PORT:-8080}:8080"
     restart: unless-stopped
